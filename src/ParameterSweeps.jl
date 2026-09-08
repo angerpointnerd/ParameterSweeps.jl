@@ -63,7 +63,7 @@ struct Sweep{T} <: AbstractSweep
     values::Vector{T}
 end
 
-Sweep(parameter::Symbol, values) = Sweep(Symbol(parameter), collect(values))
+Sweep(parameter::Symbol, values) = Sweep(Symbol(parameter), vec(collect(values)))
 Sweep(parameter::AbstractString, values) = Sweep(Symbol(parameter), values)
 
 length(s::Sweep) = length(s.values)
@@ -268,7 +268,7 @@ struct ConcatSweep{S <: AbstractSweep} <: AbstractSweep
 		if length(sweeps) < 1
 			throw(ArgumentError("You need to supply something to concat!"))
 		end
-		
+
 		allParameters = parameter_names.(sweeps)
 		if !allequal(allParameters)
 			throw(ArgumentError("The sweeps to be concatted must all have identical parameter names (also the same order)!"))

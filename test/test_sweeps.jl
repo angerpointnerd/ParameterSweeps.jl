@@ -35,7 +35,7 @@ end
 
     s0 = Sweep(:d, [])
     @test length(s0 + s0) == 0
-    
+
     s4 = Sweep(:e, [0, 1, 2, 3, 4, 5, 6])
     @test_throws DomainError (s1 + s4)
 end
@@ -145,3 +145,10 @@ end
     @test_throws BoundsError s[9]
 end
 
+@testitem "Non-1D collections work" begin
+    s0 = Sweep("int", 1)
+    @test collect(s0) .|> last == [1]
+
+    s2 = Sweep("matrix entry", [1 2; 3 4])
+    @test collect(s2) .|> last == [1, 3, 2, 4]
+end
